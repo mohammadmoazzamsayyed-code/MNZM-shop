@@ -1,329 +1,321 @@
 const OWNER_WHATSAPP = "918097527096";
-let cart = JSON.parse(localStorage.getItem('mnzmCart')) || [];
+let cart = JSON.parse(localStorage.getItem("mnzmCart")) || [];
 let activeModalProductId = null;
+let activeProductState = {};
 
+const PLACEHOLDER_IMG =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+      <rect width="400" height="500" fill="#f1f5f9"/>
+      <text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#64748b" font-family="Arial, sans-serif" font-size="18" font-weight="600">MNZM Photo Coming Soon</text>
+      <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-family="Arial, sans-serif" font-size="13">Check images/ folder</text>
+    </svg>`
+  );
+
+// 5 active bottomwear items mapped to actual files in images/
 const productDetailsDatabase = {
-  'bonker': {
-    title: 'Bonker (Men & Women)',
-    price: 250,
-    description: 'Premium heavy cotton blend unisex bonker pants with elastic waistband, drawstring, side pockets, and durable soft texture.',
-    defaultImages: ['images/bonker1.png'],
+  "bonker": {
+    title: "Bonker",
+    price: 349,
+    description: "Relaxed-fit bonker pants with elastic waist, drawstring, and clean daily-wear finish.",
+    defaultImages: [
+      "images/bonker1.png",
+      "images/bonker2.png",
+      "images/bonker3.png",
+      "images/bonker4.png"
+    ],
     colorImages: {
-      'Dark Grey': ['images/bonker1.png'],
-      'Black': ['images/bonker2.png'],
-      'Navy Blue': ['images/bonker3.png'],
-      'Olive Green': ['images/bonker4.png']
+      "Charcoal Grey": ["images/bonker1.png"],
+      "Black": ["images/bonker2.png"],
+      "Navy Blue": ["images/bonker3.png"],
+      "Olive Green": ["images/bonker4.png"]
     },
-    colors: ['Dark Grey', 'Black', 'Navy Blue', 'Olive Green'],
-    sizes: ['XL', 'XXL', '3XL']
+    colors: ["Charcoal Grey", "Black", "Navy Blue", "Olive Green"],
+    sizes: ["XL", "XXL", "3XL"]
   },
-  'plain-plazo': {
-    title: 'Plain Plazo',
-    price: 150,
-    description: 'Minimalist solid colored flared plain plazos crafted for all-day daily wear.',
-    defaultImages: ['images/plain1.png'],
+  "cotton-plazo": {
+    title: "Cotton Plazo",
+    price: 199,
+    description: "Soft, breathable cotton plazo with comfortable flare and easy elastic waistband.",
+    defaultImages: [
+      "images/cotton-plain1.png",
+      "images/cotton-plain2.png",
+      "images/cotton-plain3.png",
+      "images/cotton-plain4.png"
+    ],
     colorImages: {
-      'Dark Grey': ['images/plain1.png'],
-      'Black': ['images/plain2.png'],
-      'Navy Blue': ['images/plain3.png'],
-      'Maroon': ['images/plain4.png']
+      "Grey": ["images/cotton-plain1.png"],
+      "Black": ["images/cotton-plain2.png"],
+      "Navy Blue": ["images/cotton-plain3.png"],
+      "Maroon": ["images/cotton-plain4.png"]
     },
-    colors: ['Dark Grey', 'Black', 'Navy Blue', 'Maroon'],
-    sizes: ['Free Size']
+    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
+    sizes: ["Free Size"]
   },
-  'rinkle-plazo': {
-    title: 'Rinkle Plazo',
-    price: 150,
-    description: 'Trendy wrinkled fabric plazo with maximum stretchability and extreme comfort.',
-    defaultImages: ['images/rinkle1.png'],
+  "chikankari-plazo": {
+    title: "Rinkle Bottomwear",
+    price: 299,
+    description: "Textured rinkle bottomwear crafted for easy drape and comfortable daily or festive wear.",
+    defaultImages: [
+      "images/rinkle1.png",
+      "images/rinkle2.png",
+      "images/rinkle3.png",
+      "images/rinkle4.png"
+    ],
     colorImages: {
-      'Dark Grey': ['images/rinkle1.png'],
-      'Black': ['images/rinkle2.png'],
-      'Navy Blue': ['images/rinkle3.png'],
-      'Maroon': ['images/rinkle4.png']
+      "Grey": ["images/rinkle1.png"],
+      "Black": ["images/rinkle2.png"],
+      "Navy Blue": ["images/rinkle3.png"],
+      "Maroon": ["images/rinkle4.png"]
     },
-    colors: ['Dark Grey', 'Black', 'Navy Blue', 'Maroon'],
-    sizes: ['Free Size']
+    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
+    sizes: ["Free Size"]
   },
-  'cotton-leggings': {
-    title: 'Cotton Leggings',
-    price: 200,
-    description: '4-way stretch 100% pure combed cotton leggings with ankle length comfortable fit.',
-    defaultImages: ['images/leggings1.png'],
+  "cotton-leggings": {
+    title: "Cotton Leggings",
+    price: 299,
+    description: "Stretchable cotton leggings designed for smooth fit and all-day comfort under kurtis and tunics.",
+    defaultImages: [
+      "images/leggings1.png",
+      "images/leggings2.png",
+      "images/leggings3.png",
+      "images/leggings4.png"
+    ],
     colorImages: {
-      'Dark Grey': ['images/leggings1.png'],
-      'Black': ['images/leggings2.png'],
-      'Navy Blue': ['images/leggings3.png'],
-      'Maroon': ['images/leggings4.png'],
-      'Purple': ['images/purple-leggings1.png']
+      "Grey": ["images/leggings1.png"],
+      "Black": ["images/leggings2.png"],
+      "Navy Blue": ["images/leggings3.png"],
+      "Maroon": ["images/leggings4.png"]
     },
-    colors: ['Dark Grey', 'Black', 'Navy Blue', 'Maroon', 'Purple'],
-    sizes: ['XL', 'XXL', '3XL']
+    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
+    sizes: ["XL", "XXL", "3XL"]
   },
-  'nylon-leggings': {
-    title: 'Nylon Leggings',
-    price: 150,
-    description: 'Smooth stretchable high-grade nylon leggings for everyday comfort.',
-    defaultImages: ['images/nylon1.png'],
+  "korean-pant": {
+    title: "Korean Pant",
+    price: 299,
+    description: "Modern relaxed-drape Korean pants offering clean structure and easy movement.",
+    defaultImages: [
+      "images/korean1.png",
+      "images/korean2.png",
+      "images/korean3.png",
+      "images/korean4.png"
+    ],
     colorImages: {
-      'Black': ['images/nylon1.png'],
-      'Dark Grey': ['images/nylon2.png'],
-      'Navy Blue': ['images/nylon3.png'],
-      'Purple': ['images/purple-nylon1.png']
+      "Charcoal Grey": ["images/korean1.png"],
+      "Black": ["images/korean2.png"],
+      "Beige": ["images/korean3.png"],
+      "Olive Green": ["images/korean4.png"]
     },
-    colors: ['Black', 'Dark Grey', 'Navy Blue', 'Purple'],
-    sizes: ['XL', 'XXL', '3XL']
-  },
-  'printed-plazo': {
-    title: 'Printed Plazo',
-    price: 150,
-    description: 'Vibrant floral and geometric prints crafted from soft material for casual style.',
-    defaultImages: ['images/printed1.png'],
-    colorImages: {},
-    colors: [],
-    sizes: ['Free Size']
-  },
-  'ribbon-pant': {
-    title: 'Ribbon Pant',
-    price: 200,
-    description: 'Stylish ribbon side-detailed modern trousers with elastic waist fit.',
-    defaultImages: ['images/ribbon1.png'],
-    colorImages: {
-      'Black': ['images/ribbon1.png'],
-      'Dark Grey': ['images/ribbon2.png'],
-      'Beige': ['images/ribbon3.png']
-    },
-    colors: ['Black', 'Dark Grey', 'Beige'],
-    sizes: ['XL', 'XXL']
-  },
-  'korean-pant': {
-    title: 'Korean Pant',
-    price: 200,
-    description: 'Modern loose baggy aesthetic Korean trousers with side elastic and double stitching.',
-    defaultImages: ['images/korean1.png'],
-    colorImages: {
-      'Dark Grey': ['images/korean1.png'],
-      'Black': ['images/korean2.png'],
-      'Beige': ['images/korean3.png'],
-      'Olive Green': ['images/korean4.png']
-    },
-    colors: ['Dark Grey', 'Black', 'Beige', 'Olive Green'],
-    sizes: ['XL', 'XXL', '3XL']
-  },
-  'cotton-plain-plazo': {
-    title: 'Cotton Plain Plazo',
-    price: 150,
-    description: 'Minimalist solid colored flared plain cotton plazos crafted from breathable fine quality cotton.',
-    defaultImages: ['images/cotton-plain1.png'],
-    colorImages: {
-      'Dark Grey': ['images/cotton-plain1.png'],
-      'Black': ['images/cotton-plain2.png'],
-      'Navy Blue': ['images/cotton-plain3.png'],
-      'Maroon': ['images/cotton-plain4.png']
-    },
-    colors: ['Dark Grey', 'Black', 'Navy Blue', 'Maroon'],
-    sizes: ['Free Size']
-  },
-  'cotton-printed-plazo': {
-    title: 'Cotton Printed Plazo',
-    price: 150,
-    description: 'Vibrant printed cotton plazo crafted from soft breathable pure cotton fabric.',
-    defaultImages: ['images/cotton-printed1.png'],
-    colorImages: {},
-    colors: [],
-    sizes: ['Free Size']
+    colors: ["Charcoal Grey", "Black", "Beige", "Olive Green"],
+    sizes: ["XL", "XXL", "3XL"]
   }
 };
 
-let defaultReviews = {
-  'rinkle-plazo': [
-    { name: 'Priya', rating: 5, text: 'Very comfortable fabric. Highly recommended!' },
-    { name: 'Saba Khan', rating: 5, text: 'Soft quality and perfect fit.' }
-  ],
-  'bonker': [
-    { name: 'Aman', rating: 5, text: 'Awesome quality for daily wear!' }
-  ]
-};
+window.addEventListener("DOMContentLoaded", () => {
+  Object.keys(productDetailsDatabase).forEach((id) => {
+    const prod = productDetailsDatabase[id];
+    activeProductState[id] = {
+      color: prod.colors && prod.colors.length > 0 ? prod.colors[0] : "Default",
+      viewIndex: 0
+    };
+    updateProductDisplay(id);
+  });
 
-let allReviews = JSON.parse(localStorage.getItem('mnzmCardReviews')) || defaultReviews;
-
-window.onload = function() {
   renderCardColors();
-  renderAllCardReviews();
   updateCartUI();
-  setupZoomFeature();
-};
+});
 
-function getProductImages(prod, colorName) {
-  if (prod.colorImages && prod.colorImages[colorName] && prod.colorImages[colorName].length > 0) {
-    return prod.colorImages[colorName];
-  }
-  let idx = prod.colors.indexOf(colorName);
-  if (idx === -1) idx = 0;
-  let baseImg = prod.defaultImages[0];
-  let newImg = baseImg.replace(/\d+(\.png|\.jpg|\.jpeg)$/i, (match, ext) => (idx + 1) + ext);
-  return [newImg];
+function updateProductDisplay(productId) {
+  const imgEl = document.getElementById(`card-img-${productId}`);
+  if (!imgEl) return;
+
+  const prod = productDetailsDatabase[productId];
+  const state = activeProductState[productId];
+  if (!prod || !state) return;
+
+  const imagesList =
+    prod.colorImages && prod.colorImages[state.color]
+      ? prod.colorImages[state.color]
+      : prod.defaultImages;
+
+  const targetSrc = imagesList[state.viewIndex] || imagesList[0] || prod.defaultImages[0];
+
+  imgEl.onerror = function () {
+    this.onerror = null;
+    this.src = PLACEHOLDER_IMG;
+  };
+  imgEl.src = targetSrc;
+}
+
+function selectProductColor(productId, colorName, btn) {
+  selectCardOption(btn);
+  activeProductState[productId].color = colorName;
+  updateProductDisplay(productId);
+}
+
+function changeProductView(productId, viewIndex, btn) {
+  selectCardOption(btn);
+  activeProductState[productId].viewIndex = viewIndex;
+  updateProductDisplay(productId);
 }
 
 function renderCardColors() {
-  Object.keys(productDetailsDatabase).forEach(productId => {
-    let prod = productDetailsDatabase[productId];
-    let el = document.getElementById(`colors-${productId}`);
-    if (el && prod.colors && prod.colors.length > 0) {
-      el.innerHTML = prod.colors.map((color, idx) => 
-        `<button class="opt-btn ${idx === 0 ? 'selected' : ''}" onclick="selectCardColor('${productId}', '${color}', this)">${color}</button>`
-      ).join('');
+  Object.keys(productDetailsDatabase).forEach((productId) => {
+    const prod = productDetailsDatabase[productId];
+    const el = document.getElementById(`colors-${productId}`);
+    if (!el) return;
+
+    if (prod.colors && prod.colors.length > 0) {
+      el.closest(".option-group").style.display = "block";
+      el.innerHTML = prod.colors
+        .map(
+          (color, idx) =>
+            `<button type="button" class="opt-btn ${idx === 0 ? "selected" : ""}" onclick="selectProductColor('${productId}', '${color}', this)">${color}</button>`
+        )
+        .join("");
+    } else {
+      el.closest(".option-group").style.display = "none";
     }
   });
-}
-
-function selectCardColor(productId, colorName, btn) {
-  selectCardOption(btn);
-  const prod = productDetailsDatabase[productId];
-  if (!prod) return;
-
-  let imgEl = document.getElementById(`card-img-${productId}`);
-  if (imgEl) {
-    let images = getProductImages(prod, colorName);
-    if (images && images.length > 0) {
-      imgEl.src = images[0];
-    }
-  }
 }
 
 function openProductDetail(productId) {
   activeModalProductId = productId;
   const prod = productDetailsDatabase[productId];
-  if (!prod) return;
+  const state = activeProductState[productId];
+  if (!prod || !state) return;
 
-  document.getElementById('detailTitle').innerText = prod.title;
-  document.getElementById('detailPrice').innerText = `₹${prod.price}`;
-  document.getElementById('detailDescription').innerText = prod.description;
+  document.getElementById("detailTitle").innerText = prod.title;
+  document.getElementById("detailPrice").innerText = `₹${prod.price}`;
+  document.getElementById("detailDescription").innerText = prod.description;
 
-  const colorGroupEl = document.getElementById('detailColorGroup');
-  const colorContainer = document.getElementById('detailColors');
+  const colorGroupEl = document.getElementById("detailColorGroup");
+  const colorContainer = document.getElementById("detailColors");
 
   if (prod.colors && prod.colors.length > 0) {
-    if (colorGroupEl) colorGroupEl.style.display = 'block';
-    let cardColorEl = document.querySelector(`#colors-${productId} .opt-btn.selected`);
-    let preSelectedColor = cardColorEl ? cardColorEl.innerText : prod.colors[0];
-
-    if (colorContainer) {
-      colorContainer.innerHTML = prod.colors.map(c => `
-        <button class="opt-btn ${c === preSelectedColor ? 'selected' : ''}" onclick="selectModalColor('${c}', this)">${c}</button>
-      `).join('');
-    }
-    let initialImages = getProductImages(prod, preSelectedColor);
-    updateModalImages(initialImages);
+    colorGroupEl.style.display = "block";
+    colorContainer.innerHTML = prod.colors
+      .map(
+        (c) =>
+          `<button type="button" class="opt-btn ${c === state.color ? "selected" : ""}" onclick="selectModalColor('${c}', this)">${c}</button>`
+      )
+      .join("");
+    const modalImages =
+      prod.colorImages && prod.colorImages[state.color]
+        ? prod.colorImages[state.color]
+        : prod.defaultImages;
+    updateModalImages(modalImages);
   } else {
-    if (colorGroupEl) colorGroupEl.style.display = 'none';
+    colorGroupEl.style.display = "none";
     updateModalImages(prod.defaultImages);
   }
 
-  const sizeContainer = document.getElementById('detailSizes');
+  const sizeContainer = document.getElementById("detailSizes");
   if (sizeContainer) {
-    let buttonsHTML = prod.sizes.map((s, idx) => `
-      <button class="opt-btn ${idx === 0 ? 'selected' : ''}" onclick="selectCardOption(this)">${s}</button>
-    `).join('');
+    const buttonsHTML = prod.sizes
+      .map(
+        (s, idx) =>
+          `<button type="button" class="opt-btn ${idx === 0 ? "selected" : ""}" onclick="selectCardOption(this)">${s}</button>`
+      )
+      .join("");
 
     sizeContainer.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:center; width:100%; margin-bottom:0.5rem;">
-        <span style="font-size:0.85rem; font-weight:600;">Available Sizes:</span>
-        <a href="javascript:void(0)" onclick="openSizeChartModal()" style="font-size:0.8rem; color:#2563eb; font-weight:600; text-decoration:underline;">Size Guide 📏</a>
+      <div class="size-header-row">
+        <span>Available Sizes:</span>
+        <a href="javascript:void(0)" onclick="openSizeChartModal()" class="size-guide-link">Size Guide</a>
       </div>
-      <div>${buttonsHTML}</div>
+      <div class="options">${buttonsHTML}</div>
     `;
   }
 
-  const addBtn = document.getElementById('detailAddToCartBtn');
+  const addBtn = document.getElementById("detailAddToCartBtn");
   if (addBtn) {
-    addBtn.onclick = function() {
-      let selectedColor = (prod.colors && prod.colors.length > 0) ? (colorContainer?.querySelector('.opt-btn.selected')?.innerText || prod.colors[0]) : 'Default';
-      let selectedSize = sizeContainer?.querySelector('.opt-btn.selected')?.innerText || prod.sizes[0];
+    addBtn.onclick = function () {
+      const selectedColor = prod.colors && prod.colors.length > 0 ? state.color : "Default";
+      const selectedSize =
+        sizeContainer?.querySelector(".opt-btn.selected")?.innerText || prod.sizes[0];
       addToCartDirect(prod.title, prod.price, selectedColor, selectedSize);
       closeDetailModal();
     };
   }
 
-  document.getElementById('productDetailModal').style.display = 'flex';
+  document.getElementById("productDetailModal").style.display = "flex";
 }
 
 function selectModalColor(colorName, btnEl) {
   selectCardOption(btnEl);
   const prod = productDetailsDatabase[activeModalProductId];
   if (prod) {
-    let images = getProductImages(prod, colorName);
+    activeProductState[activeModalProductId].color = colorName;
+    const images =
+      prod.colorImages && prod.colorImages[colorName]
+        ? prod.colorImages[colorName]
+        : prod.defaultImages;
     updateModalImages(images);
+    updateProductDisplay(activeModalProductId);
   }
 }
 
 function updateModalImages(images) {
   if (!images || images.length === 0) return;
 
-  const mainImg = document.getElementById('detailMainImg');
-  if (mainImg) mainImg.src = images[0];
+  const mainImg = document.getElementById("detailMainImg");
+  if (mainImg) {
+    mainImg.onerror = function () {
+      this.onerror = null;
+      this.src = PLACEHOLDER_IMG;
+    };
+    mainImg.src = images[0];
+  }
 
-  const thumbsContainer = document.getElementById('detailThumbnails');
+  const thumbsContainer = document.getElementById("detailThumbnails");
   if (thumbsContainer) {
-    thumbsContainer.innerHTML = images.map((imgSrc, idx) => `
-      <img src="${imgSrc}" class="thumb-img ${idx === 0 ? 'active' : ''}" onclick="changeDetailImage('${imgSrc}', this)" onerror="this.style.display='none'">
-    `).join('');
+    thumbsContainer.innerHTML = images
+      .map(
+        (imgSrc, idx) =>
+          `<img src="${imgSrc}" class="thumb-img ${idx === 0 ? "active" : ""}" onclick="changeDetailImage('${imgSrc}', this)" onerror="this.onerror=null; this.src='${PLACEHOLDER_IMG}';">`
+      )
+      .join("");
   }
 }
 
 function changeDetailImage(src, thumbEl) {
-  const mainImg = document.getElementById('detailMainImg');
-  if (mainImg) mainImg.src = src;
-  document.querySelectorAll('.thumb-img').forEach(t => t.classList.remove('active'));
-  if (thumbEl) thumbEl.classList.add('active');
+  const mainImg = document.getElementById("detailMainImg");
+  if (mainImg) {
+    mainImg.onerror = function () {
+      this.onerror = null;
+      this.src = PLACEHOLDER_IMG;
+    };
+    mainImg.src = src;
+  }
+  document.querySelectorAll(".thumb-img").forEach((t) => t.classList.remove("active"));
+  if (thumbEl) thumbEl.classList.add("active");
 }
 
 function closeDetailModal() {
-  document.getElementById('productDetailModal').style.display = 'none';
-}
-
-function setupZoomFeature() {
-  const container = document.getElementById("zoomContainer");
-  const img = document.getElementById("detailMainImg");
-
-  if (!container || !img) return;
-
-  container.addEventListener("mousemove", (e) => {
-    const rect = container.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const xPercent = (x / rect.width) * 100;
-    const yPercent = (y / rect.height) * 100;
-
-    img.style.transformOrigin = `${xPercent}% ${yPercent}%`;
-    img.style.transform = "scale(2.2)";
-  });
-
-  container.addEventListener("mouseleave", () => {
-    img.style.transform = "scale(1)";
-    img.style.transformOrigin = "center center";
-  });
+  document.getElementById("productDetailModal").style.display = "none";
 }
 
 function selectCardOption(btn) {
   if (!btn || !btn.parentElement) return;
-  let siblingButtons = btn.parentElement.querySelectorAll('.opt-btn');
-  siblingButtons.forEach(b => b.classList.remove('selected'));
-  btn.classList.add('selected');
+  btn.parentElement.querySelectorAll(".opt-btn").forEach((b) => b.classList.remove("selected"));
+  btn.classList.add("selected");
 }
 
 function addCardToCart(btn, title, price) {
-  let card = btn.closest('.card');
-  let colorBtn = card.querySelector('.color-options .opt-btn.selected');
-  let selectedColor = colorBtn ? colorBtn.innerText : 'Default';
-  let selectedSize = card.querySelector('.size-options .opt-btn.selected')?.innerText || 'Free Size';
-
+  const card = btn.closest(".card");
+  const prodId = card.getAttribute("data-id");
+  const state = activeProductState[prodId];
+  const selectedColor = state ? state.color : "Default";
+  const selectedSize = card.querySelector(".size-options .opt-btn.selected")?.innerText || "Free Size";
   addToCartDirect(title, price, selectedColor, selectedSize);
 }
 
 function addToCartDirect(title, price, color, size) {
-  let existingIndex = cart.findIndex(item => item.title === title && item.color === color && item.size === size);
+  const existingIndex = cart.findIndex(
+    (item) => item.title === title && item.color === color && item.size === size
+  );
 
   if (existingIndex > -1) {
     cart[existingIndex].qty += 1;
@@ -336,112 +328,157 @@ function addToCartDirect(title, price, color, size) {
 }
 
 function buyCardViaWhatsApp(btn, title, price) {
-  let card = btn.closest('.card');
-  let colorBtn = card.querySelector('.color-options .opt-btn.selected');
-  let selectedColor = colorBtn ? colorBtn.innerText : 'Default';
-  let selectedSize = card.querySelector('.size-options .opt-btn.selected')?.innerText || 'Free Size';
+  const card = btn.closest(".card");
+  const prodId = card ? card.getAttribute("data-id") : null;
+  const state = prodId ? activeProductState[prodId] : null;
+  const selectedColor = state ? state.color : "As Shown";
+  const selectedSize = card
+    ? card.querySelector(".size-options .opt-btn.selected")?.innerText || "Free Size"
+    : "Free Size";
 
-  let message = `🛍️ *DIRECT ORDER - MNZM SHOP*\n\n` +
-                `• Product: *${title}*\n` +
-                `• Color: ${selectedColor}\n` +
-                `• Size: ${selectedSize}\n` +
-                `• Price: ₹${price}\n\n` +
-                `I want to buy this item. Please confirm my order!`;
+  const message =
+    `🛍️ *ORDER - MNZM SHOP*\n\n` +
+    `• Product: *${title}*\n` +
+    `• Color/Variant: ${selectedColor}\n` +
+    `• Size: ${selectedSize}\n` +
+    `• Price: ₹${price}\n\n` +
+    `I would like to order this item.`;
 
-  let encodedMsg = encodeURIComponent(message);
-  let whatsappUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodedMsg}`;
-  window.open(whatsappUrl, '_blank');
+  window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
 }
 
 function openCancelModal() {
-  document.getElementById('cancelModal').style.display = 'flex';
+  document.getElementById("cancelModal").style.display = "flex";
 }
 
 function closeCancelModal() {
-  document.getElementById('cancelModal').style.display = 'none';
+  document.getElementById("cancelModal").style.display = "none";
 }
 
 function handleCancelSubmission(e) {
   e.preventDefault();
+  const phone = document.getElementById("cancelPhone").value.trim();
+  const name = document.getElementById("cancelName").value.trim();
+  const reason = document.getElementById("cancelReason").value;
+  const notes = document.getElementById("cancelNotes").value.trim();
 
-  const phone = document.getElementById('cancelPhone').value.trim();
-  const name = document.getElementById('cancelName').value.trim();
-  const reason = document.getElementById('cancelReason').value;
-  const notes = document.getElementById('cancelNotes').value.trim();
+  const message =
+    `🚫 *ORDER CANCELLATION - MNZM SHOP*\n\n` +
+    `• Name: ${name}\n` +
+    `• Phone: ${phone}\n` +
+    `• Reason: ${reason}\n` +
+    `• Notes: ${notes || "None"}`;
 
-  let message = `🚫 *ORDER CANCELLATION REQUEST - MNZM SHOP*\n\n` +
-                `👤 *Customer Info:*\n` +
-                `• Name: ${name}\n` +
-                `• Registered Phone: ${phone}\n\n` +
-                `❓ *Reason:* ${reason}\n` +
-                `📝 *Additional Details:* ${notes || 'None'}\n\n` +
-                `Please process my order cancellation within the 2-hour window. Thank you.`;
-
-  let encodedMsg = encodeURIComponent(message);
-  let whatsappUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodedMsg}`;
-
-  window.open(whatsappUrl, '_blank');
+  window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
   closeCancelModal();
 }
 
 function openSizeChartModal() {
-  const modal = document.getElementById('sizeChartModal');
-  if (modal) {
-    modal.style.display = 'flex';
-  }
+  const modal = document.getElementById("sizeChartModal");
+  if (modal) modal.style.display = "flex";
 }
 
 function closeSizeChartModal() {
-  const modal = document.getElementById('sizeChartModal');
+  const modal = document.getElementById("sizeChartModal");
+  if (modal) modal.style.display = "none";
+}
+
+function openPincodeChecker() {
+  const modal = document.getElementById("pincodeModal");
+  if (modal) modal.style.display = "flex";
+}
+
+function closePincodeModal() {
+  const modal = document.getElementById("pincodeModal");
   if (modal) {
-    modal.style.display = 'none';
+    modal.style.display = "none";
+    document.getElementById("checkPincodeInput").value = "";
+    document.getElementById("pincodeResult").innerHTML = "";
   }
+}
+
+function verifyPincode() {
+  const pincode = document.getElementById("checkPincodeInput").value.trim();
+  const resultEl = document.getElementById("pincodeResult");
+
+  if (pincode.length !== 6 || isNaN(pincode)) {
+    resultEl.style.color = "#dc2626";
+    resultEl.innerHTML = "Please enter a valid 6-digit pincode.";
+    return;
+  }
+
+  if (pincode.startsWith("400")) {
+    resultEl.style.color = "#16a34a";
+    resultEl.innerHTML = "Fast Mumbai delivery & COD available.";
+  } else {
+    resultEl.style.color = "#b45309";
+    resultEl.innerHTML = "Delivery available (1–3 business days). COD & UPI supported.";
+  }
+}
+
+function openFabricModal() {
+  const modal = document.getElementById("fabricModal");
+  if (modal) modal.style.display = "flex";
+}
+
+function closeFabricModal() {
+  const modal = document.getElementById("fabricModal");
+  if (modal) modal.style.display = "none";
+}
+
+function openPaymentInfoModal() {
+  const modal = document.getElementById("paymentInfoModal");
+  if (modal) modal.style.display = "flex";
+}
+
+function closePaymentInfoModal() {
+  const modal = document.getElementById("paymentInfoModal");
+  if (modal) modal.style.display = "none";
 }
 
 function toggleFaq(element) {
   const answer = element.nextElementSibling;
-  const icon = element.querySelector('span:last-child');
-  if (answer.style.display === 'block') {
-    answer.style.display = 'none';
-    icon.innerText = '➕';
-  } else {
-    answer.style.display = 'block';
-    icon.innerText = '➖';
-  }
+  const icon = element.querySelector("span:last-child");
+  const isOpen = answer.style.display === "block";
+  answer.style.display = isOpen ? "none" : "block";
+  icon.innerText = isOpen ? "+" : "−";
 }
 
 function updateCartUI() {
-  const countEl = document.getElementById('cartCount');
-  const listEl = document.getElementById('cartItemsList');
-  const totalEl = document.getElementById('cartTotal');
-
+  const countEl = document.getElementById("cartCount");
+  const listEl = document.getElementById("cartItemsList");
+  const totalEl = document.getElementById("cartTotal");
   if (!countEl || !listEl || !totalEl) return;
 
-  let totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
-  let totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+  const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+  const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
   countEl.innerText = totalQty;
   totalEl.innerText = totalPrice;
 
   if (cart.length === 0) {
-    listEl.innerHTML = '<p style="text-align:center; color: var(--text-muted); margin-top: 2rem;">No items added yet.</p>';
+    listEl.innerHTML = '<p class="empty-cart-text">No items added yet.</p>';
     return;
   }
 
-  listEl.innerHTML = cart.map((item, idx) => `
+  listEl.innerHTML = cart
+    .map(
+      (item, idx) => `
     <div class="cart-item">
       <div class="cart-item-details">
         <strong>${item.title}</strong>
-        <br><small style="color: var(--text-muted);">Color: ${item.color} | Size: ${item.size}</small>
-        <br><span style="color: var(--success); font-weight:700;">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</span>
+        <br><small>Color: ${item.color} | Size: ${item.size}</small>
+        <br><span class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</span>
       </div>
       <div class="qty-controls">
-        <button onclick="changeQty(${idx}, -1)">-</button>
+        <button type="button" onclick="changeQty(${idx}, -1)">-</button>
         <span>${item.qty}</span>
-        <button onclick="changeQty(${idx}, 1)">+</button>
+        <button type="button" onclick="changeQty(${idx}, 1)">+</button>
       </div>
     </div>
-  `).join('');
+  `
+    )
+    .join("");
 }
 
 function changeQty(index, change) {
@@ -458,135 +495,95 @@ function clearCart() {
 }
 
 function saveAndUpdateCart() {
-  localStorage.setItem('mnzmCart', JSON.stringify(cart));
+  localStorage.setItem("mnzmCart", JSON.stringify(cart));
   updateCartUI();
 }
 
 function toggleCart() {
-  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById("cartSidebar").classList.toggle("open");
 }
 
 function openCheckoutModal() {
   if (cart.length === 0) {
-    alert("Your cart is empty!");
+    showToast("Your cart is empty.");
     return;
   }
-  document.getElementById('checkoutModal').style.display = 'flex';
+  document.getElementById("checkoutModal").style.display = "flex";
 }
 
 function closeCheckoutModal() {
-  document.getElementById('checkoutModal').style.display = 'none';
-  const paymentSelect = document.getElementById('custPayment');
+  document.getElementById("checkoutModal").style.display = "none";
+  const paymentSelect = document.getElementById("custPayment");
   if (paymentSelect) paymentSelect.value = "Cash on Delivery (COD)";
-  const qrBox = document.getElementById('qrContainer');
-  if (qrBox) qrBox.style.display = 'none';
+  const qrBox = document.getElementById("qrContainer");
+  if (qrBox) qrBox.style.display = "none";
 }
 
 function toggleQROption(paymentMethod) {
-  const qrBox = document.getElementById('qrContainer');
+  const qrBox = document.getElementById("qrContainer");
   if (!qrBox) return;
-
-  if (paymentMethod === 'UPI / Online Payment') {
-    qrBox.style.display = 'block';
-  } else {
-    qrBox.style.display = 'none';
-  }
+  qrBox.style.display = paymentMethod === "UPI / Online Payment" ? "block" : "none";
 }
 
 function handleOrderSubmission(e) {
   e.preventDefault();
 
-  const name = document.getElementById('custName').value.trim();
-  const phone = document.getElementById('custPhone').value.trim();
-  const address = document.getElementById('custAddress').value.trim();
-  const pincode = document.getElementById('custPincode').value.trim();
-  const payment = document.getElementById('custPayment').value;
+  const name = document.getElementById("custName").value.trim();
+  const phone = document.getElementById("custPhone").value.trim();
+  const address = document.getElementById("custAddress").value.trim();
+  const pincode = document.getElementById("custPincode").value.trim();
+  const payment = document.getElementById("custPayment").value;
 
-  let orderDetails = cart.map((item, i) => `${i + 1}. *${item.title}*\n   - Color: ${item.color}\n   - Size: ${item.size}\n   - Qty: ${item.qty}\n   - Price: ₹${item.price * item.qty}`).join('\n\n');
-  let totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+  const orderDetails = cart
+    .map(
+      (item, i) =>
+        `${i + 1}. *${item.title}*\n   - Color/Variant: ${item.color}\n   - Size: ${item.size}\n   - Qty: ${item.qty}\n   - Price: ₹${item.price * item.qty}`
+    )
+    .join("\n\n");
+  const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
-  let paymentNote = (payment === 'UPI / Online Payment') 
-    ? `\n💳 *Payment Status:* Online Prepaid (Screenshot attached in chat)` 
-    : `\n💳 *Payment Status:* Cash on Delivery (COD)`;
+  const paymentNote =
+    payment === "UPI / Online Payment"
+      ? "\n💳 *Payment:* UPI Prepaid (Screenshot to share in chat)"
+      : "\n💳 *Payment:* Cash on Delivery (COD)";
 
-  let message = `🛍️ *CART ORDER - MNZM SHOP*\n\n` +
-    `👤 *Customer Details:*\n` +
+  const message =
+    `🛍️ *CART ORDER - MNZM SHOP*\n\n` +
+    `👤 *Customer:*\n` +
     `• Name: ${name}\n` +
     `• Phone: ${phone}\n` +
     `• Address: ${address}\n` +
-    `• Pincode: ${pincode}\n` +
-    `• Payment Mode: ${payment}${paymentNote}\n\n` +
-    `📦 *Order Summary:*\n${orderDetails}\n\n` +
-    `💰 *Total Amount:* ₹${totalPrice}\n\n` +
-    `Please confirm my order. Thank you!`;
+    `• Pincode: ${pincode}${paymentNote}\n\n` +
+    `📦 *Items:*\n${orderDetails}\n\n` +
+    `💰 *Total:* ₹${totalPrice}`;
 
-  let encodedMsg = encodeURIComponent(message);
-  let whatsappUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodedMsg}`;
-
-  window.open(whatsappUrl, '_blank');
+  window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
   clearCart();
   closeCheckoutModal();
   toggleCart();
 }
 
 function filterCategory(cat, evt) {
-  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-  evt.target.classList.add('active');
+  document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+  if (evt && evt.target) evt.target.classList.add("active");
 
-  document.querySelectorAll('.card').forEach(card => {
-    if (cat === 'all' || card.getAttribute('data-category') === cat) {
-      card.style.display = 'flex';
-    } else {
-      card.style.display = 'none';
-    }
+  document.querySelectorAll(".card").forEach((card) => {
+    card.style.display = cat === "all" || card.getAttribute("data-category") === cat ? "flex" : "none";
   });
 }
 
 function filterProducts() {
-  let query = document.getElementById('searchInput').value.toLowerCase();
-  document.querySelectorAll('.card').forEach(card => {
-    let title = card.querySelector('h3').innerText.toLowerCase();
-    card.style.display = title.includes(query) ? 'flex' : 'none';
-  });
-}
-
-function submitCardReview(e, prodId) {
-  e.preventDefault();
-  let form = e.target;
-  let name = form.querySelector('.rev-name').value;
-  let rating = parseInt(form.querySelector('.rev-rating').value);
-  let text = form.querySelector('.rev-msg').value;
-
-  if (!allReviews[prodId]) allReviews[prodId] = [];
-  allReviews[prodId].push({ name, rating, text });
-
-  localStorage.setItem('mnzmCardReviews', JSON.stringify(allReviews));
-  renderAllCardReviews();
-  form.reset();
-  showToast("Review submitted successfully! ✅");
-}
-
-function renderAllCardReviews() {
-  Object.keys(allReviews).forEach(id => {
-    let container = document.getElementById(`reviews-${id}`);
-    if (container) {
-      container.innerHTML = allReviews[id].map(r => `
-        <div class="review-item">
-          <div class="review-head">
-            <span>${r.name} <span class="verified-badge">✔ Verified Buyer</span></span>
-            <span class="star-gold">${'★'.repeat(r.rating)}</span>
-          </div>
-          <div>${r.text}</div>
-        </div>
-      `).join('');
-    }
+  const query = document.getElementById("searchInput").value.toLowerCase();
+  document.querySelectorAll(".card").forEach((card) => {
+    const title = card.querySelector("h3").innerText.toLowerCase();
+    card.style.display = title.includes(query) ? "flex" : "none";
   });
 }
 
 function showToast(msg) {
-  const toast = document.getElementById('toast');
+  const toast = document.getElementById("toast");
   if (!toast) return;
   toast.innerText = msg;
-  toast.classList.add('show');
-  setTimeout(() => toast.classList.remove('show'), 3000);
+  toast.classList.add("show");
+  setTimeout(() => toast.classList.remove("show"), 2600);
 }
