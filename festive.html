@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNZM SHOP - Festive & Ethnic Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=9">
+  <style>
+    .announcement-bar {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #f8fafc;
+      text-align: center;
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.3s ease;
+    }
+    .brand-logo:hover {
+      transform: scale(1.05);
+    }
+    .nav-links a, .hero h1, .section-title, .card-body h3 {
+      font-family: 'Poppins', sans-serif !important;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif !important;
+      letter-spacing: 1px;
+    }
+    .whatsapp-buy-btn {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: white;
+      margin-top: 6px;
+      padding: 0.85rem;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+      transition: opacity 0.2s ease;
+    }
+    .whatsapp-buy-btn:hover {
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    ✨ <strong>Festive Catalog Launch:</strong> Designer Kurti Sets, Shararas & Co-ords | Fast Direct Delivery! 🚀
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Item added to cart!</div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-link">
+      <img src="images/logo.png" alt="MNZM CLOTHING APPAREL" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+      <span class="logo" style="display:none;">MNZM SHOP</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Bottom Wear 👖</a></li>
+      <li><a href="festive.html" class="active-link">Festive & Ethnic ✨</a></li>
+      <li><a href="javascript:void(0)" class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cart Drawer Sidebar -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Shopping Cart 🛒</h3>
+      <span class="close-btn" onclick="toggleCart()">×</span>
+    </div>
+    <div class="cart-body" id="cartItemsList">No items added yet.</div>
+    <div class="cart-footer">
+      <div class="total-price">
+        <span>Total:</span>
+        <span>₹<span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout 🚀</button>
+      <button class="clear-btn" onclick="clearCart()">Clear Cart 🗑️</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Order Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeCheckoutModal()">×</span>
+      <form class="checkout-form" onsubmit="handleOrderSubmission(event)">
+        <h2>Customer Delivery Details</h2>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp Number *</label>
+          <input type="tel" id="custPhone" required placeholder="Enter 10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House/Flat No, Street Name, Area"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Pincode *</label>
+          <input type="text" id="custPincode" required placeholder="6-digit Pincode">
+        </div>
+        <div class="form-group">
+          <label>Payment Method *</label>
+          <select id="custPayment" onchange="toggleQROption(this.value)" required>
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="UPI / Online Payment">UPI / Online Payment (Prepaid)</option>
+          </select>
+        </div>
+
+        <div id="qrContainer" class="qr-box" style="display: none;">
+          <p class="qr-title">📲 Scan & Pay via GPay / PhonePe / Paytm / Any UPI</p>
+          <img src="images/qr-code.png" alt="MNZM UPI QR Code" class="qr-img" onerror="this.style.display='none';">
+          <p class="qr-note">Attach your payment screenshot in the WhatsApp chat after paying.</p>
+        </div>
+
+        <button type="submit" class="submit-order-btn">Place Order via WhatsApp 💬</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>Festive & Ethnic Collection</h1>
+    <p>Exclusive Designer Kurti Sets, Shararas & Festive Wear | Premium Wholesale Quality.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search festive wear..." onkeyup="filterProducts()">
+    </div>
+  </section>
+
+  <!-- Main Store Section (Festive Catalog) -->
+  <main id="products">
+    <h2 class="section-title">Exclusive Festive Collection ✨</h2>
+
+    <div class="product-grid" id="productGrid">
+
+      <!-- 1. Kurti 1 -->
+      <div class="card" data-category="festive" data-id="kurti-1">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti1.png" alt="Batik Special Dark Floral Suit">
+        </div>
+        <div class="card-body">
+          <h3>Batik Special Dark Floral Suit</h3>
+          <p class="price">₹700</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Devi Batik Special | Premium Cotton
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Batik Special Dark Floral Suit', 700)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Batik Special Dark Floral Suit', 700)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 2. Kurti 2 -->
+      <div class="card" data-category="festive" data-id="kurti-2">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti2.jpg" alt="Devi Batik Special - 1002">
+        </div>
+        <div class="card-body">
+          <h3>Devi Batik Special - 1002</h3>
+          <p class="price">₹700</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Devi Batik Special | Premium Cotton
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Devi Batik Special - 1002', 700)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Devi Batik Special - 1002', 700)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 3. Kurti 3 -->
+      <div class="card" data-category="festive" data-id="kurti-3">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti3.png" alt="Embroidered Rust-Orange Salwar Kameez">
+        </div>
+        <div class="card-body">
+          <h3>Embroidered Rust-Orange Salwar Kameez</h3>
+          <p class="price">₹800</p>
+          <div style="font-size: 0.75rem; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            ✨ Festive Edition Look
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Embroidered Rust-Orange Salwar Kameez', 800)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Embroidered Rust-Orange Salwar Kameez', 800)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 4. Kurti 4 -->
+      <div class="card" data-category="festive" data-id="kurti-4">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti4.png" alt="Green Batik Suit - 1003">
+        </div>
+        <div class="card-body">
+          <h3>Green Batik Suit - 1003</h3>
+          <p class="price">₹700</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Devi Batik Special | Premium Cotton
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Green Batik Suit - 1003', 700)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Green Batik Suit - 1003', 700)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 5. Kurti 5 -->
+      <div class="card" data-category="festive" data-id="kurti-5">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti5.png" alt="Magenta Festive Suit - 1001">
+        </div>
+        <div class="card-body">
+          <h3>Magenta Festive Suit - 1001</h3>
+          <p class="price">₹800</p>
+          <div style="font-size: 0.75rem; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            ✨ Wedding & Festive Special Look
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Magenta Festive Suit - 1001', 800)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Magenta Festive Suit - 1001', 800)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 6. Kurti 6 -->
+      <div class="card" data-category="festive" data-id="kurti-6">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti6.png" alt="Maroon Festive Suit - 1001">
+        </div>
+        <div class="card-body">
+          <h3>Maroon Festive Suit - 1001</h3>
+          <p class="price">₹800</p>
+          <div style="font-size: 0.75rem; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            ✨ Wedding & Festive Special Look
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Maroon Festive Suit - 1001', 800)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Maroon Festive Suit - 1001', 800)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 7. Kurti 7 -->
+      <div class="card" data-category="festive" data-id="kurti-7">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti7.png" alt="Floral Kurta Set with Beige Dupatta">
+        </div>
+        <div class="card-body">
+          <h3>Floral Kurta Set with Beige Dupatta</h3>
+          <p class="price">₹800</p>
+          <div style="font-size: 0.75rem; color: #b45309; background: #fef3c7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            ✨ Trendy Party Wear
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Floral Kurta Set with Beige Dupatta', 800)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Floral Kurta Set with Beige Dupatta', 800)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 8. Kurti 8 -->
+      <div class="card" data-category="festive" data-id="kurti-8">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti8.png" alt="Mustard Embroidered Suit Set">
+        </div>
+        <div class="card-body">
+          <h3>Mustard Embroidered Suit Set</h3>
+          <p class="price">₹800</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Pranjul Festive | Premium Edition
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Mustard Embroidered Suit Set', 800)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Mustard Embroidered Suit Set', 800)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 9. Kurti 9 -->
+      <div class="card" data-category="festive" data-id="kurti-9">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti9.png" alt="Navy Batik Special - 1001">
+        </div>
+        <div class="card-body">
+          <h3>Navy Batik Special - 1001</h3>
+          <p class="price">₹700</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Devi Batik Special | Premium Cotton
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Navy Batik Special - 1001', 700)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Navy Batik Special - 1001', 700)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+      <!-- 10. Kurti 10 -->
+      <div class="card" data-category="festive" data-id="kurti-10">
+        <div class="card-img-wrapper">
+          <img loading="lazy" src="images/kurti10.jpeg" alt="Maroon & Rust Batik Striped Festive Set">
+        </div>
+        <div class="card-body">
+          <h3>Maroon & Rust Batik Striped Festive Set</h3>
+          <p class="price">₹700</p>
+          <div style="font-size: 0.75rem; color: #16a34a; background: #dcfce7; padding: 4px 8px; border-radius: 6px; font-weight: 600;">
+            📚 Catalog: Devi Batik Special | Premium Cotton
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">M</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">L</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Maroon & Rust Batik Striped Festive Set', 700)">Add to Cart 🛒</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Maroon & Rust Batik Striped Festive Set', 700)">Order on WhatsApp 💬</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <h3>MNZM Festive & Ethnic Store</h3>
+    <p>Powered in partnership with Dadar Wholesale Hub | Phone: +91 8097527096</p>
+    <p>© 2026 MNZM SHOP. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=9"></script>
+</body>
+</html>
