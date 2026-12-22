@@ -13,102 +13,131 @@ const PLACEHOLDER_IMG =
     </svg>`
   );
 
-// 5 active bottomwear items mapped to actual files in images/
 const productDetailsDatabase = {
-  "bonker": {
-    title: "Bonker",
-    price: 349,
-    description: "Relaxed-fit bonker pants with elastic waist, drawstring, and clean daily-wear finish.",
+  "bootcut-pant": {
+    title: "Bootcut Pant",
+    price: 1499,
+    description: "Bootcut denim pants with clean fit, pocket detailing, and multi-wash options.",
     defaultImages: [
-      "images/bonker1.png",
-      "images/bonker2.png",
-      "images/bonker3.png",
-      "images/bonker4.png"
+      "images/bootcut1.png",
+      "images/bootcut2.png",
+      "images/bootcut3.png",
+      "images/bootcut4.png",
+      "images/bootcut5.png",
+      "images/bootcut6.png"
     ],
     colorImages: {
-      "Charcoal Grey": ["images/bonker1.png"],
-      "Black": ["images/bonker2.png"],
-      "Navy Blue": ["images/bonker3.png"],
-      "Olive Green": ["images/bonker4.png"]
+      "Front": ["images/bootcut1.png"],
+      "Back": ["images/bootcut2.png"],
+      "Detail": ["images/bootcut3.png"],
+      "Overall": ["images/bootcut4.png"],
+      "Showy": ["images/bootcut5.png"],
+      "Colors": ["images/bootcut6.png"]
     },
-    colors: ["Charcoal Grey", "Black", "Navy Blue", "Olive Green"],
-    sizes: ["XL", "XXL", "3XL"]
+    colors: ["Front", "Back", "Detail", "Overall", "Showy", "Colors"],
+    sizes: ["28", "30", "32"]
   },
-  "cotton-plazo": {
-    title: "Cotton Plazo",
-    price: 199,
-    description: "Soft, breathable cotton plazo with comfortable flare and easy elastic waistband.",
+  "polo-shirt": {
+    title: "Polo Shirt",
+    price: 749,
+    description: "Structured men's polo shirt with clean collar, neat stitching, and multi-shade collection.",
     defaultImages: [
-      "images/cotton-plain1.png",
-      "images/cotton-plain2.png",
-      "images/cotton-plain3.png",
-      "images/cotton-plain4.png"
+      "images/polo1.png",
+      "images/polo2.png",
+      "images/polo3.png"
     ],
     colorImages: {
-      "Grey": ["images/cotton-plain1.png"],
-      "Black": ["images/cotton-plain2.png"],
-      "Navy Blue": ["images/cotton-plain3.png"],
-      "Maroon": ["images/cotton-plain4.png"]
+      "Front View": ["images/polo1.png"],
+      "Back View": ["images/polo2.png"],
+      "Collection": ["images/polo3.png"]
     },
-    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
-    sizes: ["Free Size"]
+    colors: ["Front View", "Back View", "Collection"],
+    sizes: ["M", "L", "XL"]
   },
-  "chikankari-plazo": {
-    title: "Rinkle Bottomwear",
-    price: 299,
-    description: "Textured rinkle bottomwear crafted for easy drape and comfortable daily or festive wear.",
+  "linen-shirt": {
+    title: "Linen Shirt",
+    price: 749,
+    description: "Breathable men's linen shirt with crisp drape, smart collar, and all-day comfort.",
     defaultImages: [
-      "images/rinkle1.png",
-      "images/rinkle2.png",
-      "images/rinkle3.png",
-      "images/rinkle4.png"
+      "images/linen1.png",
+      "images/linen2.png",
+      "images/linen3.png"
     ],
     colorImages: {
-      "Grey": ["images/rinkle1.png"],
-      "Black": ["images/rinkle2.png"],
-      "Navy Blue": ["images/rinkle3.png"],
-      "Maroon": ["images/rinkle4.png"]
+      "Front View": ["images/linen1.png"],
+      "Back View": ["images/linen2.png"],
+      "Collection": ["images/linen3.png"]
     },
-    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
-    sizes: ["Free Size"]
+    colors: ["Front View", "Back View", "Collection"],
+    sizes: ["M", "L", "XL"]
   },
-  "cotton-leggings": {
-    title: "Cotton Leggings",
-    price: 299,
-    description: "Stretchable cotton leggings designed for smooth fit and all-day comfort under kurtis and tunics.",
+  "vooker-tee": {
+    title: "Down Shoulder Tee (Vooker)",
+    price: 599,
+    description: "Relaxed drop-shoulder men's t-shirt with Vooker graphic styling and front, back & side angles.",
     defaultImages: [
-      "images/leggings1.png",
-      "images/leggings2.png",
-      "images/leggings3.png",
-      "images/leggings4.png"
+      "images/vooker1.png",
+      "images/vooker2.png",
+      "images/vooker3.png"
     ],
     colorImages: {
-      "Grey": ["images/leggings1.png"],
-      "Black": ["images/leggings2.png"],
-      "Navy Blue": ["images/leggings3.png"],
-      "Maroon": ["images/leggings4.png"]
+      "Front": ["images/vooker1.png"],
+      "Back": ["images/vooker2.png"],
+      "Side": ["images/vooker3.png"]
     },
-    colors: ["Grey", "Black", "Navy Blue", "Maroon"],
-    sizes: ["XL", "XXL", "3XL"]
+    colors: ["Front", "Back", "Side"],
+    sizes: ["M", "L", "XL"]
   },
-  "korean-pant": {
-    title: "Korean Pant",
-    price: 299,
-    description: "Modern relaxed-drape Korean pants offering clean structure and easy movement.",
+  "scarface-tee": {
+    title: "Down Shoulder Tee (Scarface)",
+    price: 599,
+    description: "Relaxed drop-shoulder men's t-shirt with Scarface graphic print and front, back & side angles.",
     defaultImages: [
-      "images/korean1.png",
-      "images/korean2.png",
-      "images/korean3.png",
-      "images/korean4.png"
+      "images/scarface1.png",
+      "images/scarface2.png",
+      "images/scarface3.png"
     ],
     colorImages: {
-      "Charcoal Grey": ["images/korean1.png"],
-      "Black": ["images/korean2.png"],
-      "Beige": ["images/korean3.png"],
-      "Olive Green": ["images/korean4.png"]
+      "Front": ["images/scarface1.png"],
+      "Back": ["images/scarface2.png"],
+      "Side": ["images/scarface3.png"]
     },
-    colors: ["Charcoal Grey", "Black", "Beige", "Olive Green"],
-    sizes: ["XL", "XXL", "3XL"]
+    colors: ["Front", "Back", "Side"],
+    sizes: ["M", "L", "XL"]
+  },
+  "french-tee": {
+    title: "Down Shoulder Tee (French)",
+    price: 599,
+    description: "Clean white drop-shoulder men's t-shirt with minimal French graphic print and front, back & side angles.",
+    defaultImages: [
+      "images/french1.png",
+      "images/french2.png",
+      "images/french3.png"
+    ],
+    colorImages: {
+      "Front": ["images/french1.png"],
+      "Back": ["images/french2.png"],
+      "Side": ["images/french3.png"]
+    },
+    colors: ["Front", "Back", "Side"],
+    sizes: ["M", "L", "XL"]
+  },
+  "spidey-tee": {
+    title: "Down Shoulder Tee (Spidey Print)",
+    price: 649,
+    description: "Bold drop-shoulder men's t-shirt with Spidey graphic print and front, back & side angles.",
+    defaultImages: [
+      "images/spidey1.png",
+      "images/spidey2.png",
+      "images/spidey3.png"
+    ],
+    colorImages: {
+      "Front": ["images/spidey1.png"],
+      "Back": ["images/spidey2.png"],
+      "Side": ["images/spidey3.png"]
+    },
+    colors: ["Front", "Back", "Side"],
+    sizes: ["M", "L", "XL"]
   }
 };
 
@@ -134,12 +163,7 @@ function updateProductDisplay(productId) {
   const state = activeProductState[productId];
   if (!prod || !state) return;
 
-  const imagesList =
-    prod.colorImages && prod.colorImages[state.color]
-      ? prod.colorImages[state.color]
-      : prod.defaultImages;
-
-  const targetSrc = imagesList[state.viewIndex] || imagesList[0] || prod.defaultImages[0];
+  const targetSrc = prod.defaultImages[state.viewIndex] || prod.defaultImages[0];
 
   imgEl.onerror = function () {
     this.onerror = null;
@@ -151,13 +175,31 @@ function updateProductDisplay(productId) {
 function selectProductColor(productId, colorName, btn) {
   selectCardOption(btn);
   activeProductState[productId].color = colorName;
+  const prod = productDetailsDatabase[productId];
+  if (prod && prod.colors) {
+    const idx = prod.colors.indexOf(colorName);
+    if (idx > -1) activeProductState[productId].viewIndex = idx;
+  }
   updateProductDisplay(productId);
 }
 
 function changeProductView(productId, viewIndex, btn) {
   selectCardOption(btn);
   activeProductState[productId].viewIndex = viewIndex;
-  updateProductDisplay(productId);
+
+  const prod = productDetailsDatabase[productId];
+  if (prod && prod.colors && prod.colors[viewIndex]) {
+    activeProductState[productId].color = prod.colors[viewIndex];
+  }
+
+  const imgEl = document.getElementById(`card-img-${productId}`);
+  if (imgEl && prod && prod.defaultImages[viewIndex]) {
+    imgEl.onerror = function () {
+      this.onerror = null;
+      this.src = PLACEHOLDER_IMG;
+    };
+    imgEl.src = prod.defaultImages[viewIndex];
+  }
 }
 
 function renderCardColors() {
@@ -166,16 +208,17 @@ function renderCardColors() {
     const el = document.getElementById(`colors-${productId}`);
     if (!el) return;
 
-    if (prod.colors && prod.colors.length > 0) {
-      el.closest(".option-group").style.display = "block";
+    const group = el.closest(".option-group");
+    if (prod.colors && prod.colors.length > 0 && el.dataset.renderCard !== "false") {
+      if (group) group.style.display = "block";
       el.innerHTML = prod.colors
         .map(
           (color, idx) =>
             `<button type="button" class="opt-btn ${idx === 0 ? "selected" : ""}" onclick="selectProductColor('${productId}', '${color}', this)">${color}</button>`
         )
         .join("");
-    } else {
-      el.closest(".option-group").style.display = "none";
+    } else if (group) {
+      group.style.display = "none";
     }
   });
 }
@@ -201,11 +244,7 @@ function openProductDetail(productId) {
           `<button type="button" class="opt-btn ${c === state.color ? "selected" : ""}" onclick="selectModalColor('${c}', this)">${c}</button>`
       )
       .join("");
-    const modalImages =
-      prod.colorImages && prod.colorImages[state.color]
-        ? prod.colorImages[state.color]
-        : prod.defaultImages;
-    updateModalImages(modalImages);
+    updateModalImages(prod.defaultImages);
   } else {
     colorGroupEl.style.display = "none";
     updateModalImages(prod.defaultImages);
@@ -248,6 +287,8 @@ function selectModalColor(colorName, btnEl) {
   const prod = productDetailsDatabase[activeModalProductId];
   if (prod) {
     activeProductState[activeModalProductId].color = colorName;
+    const idx = prod.colors ? prod.colors.indexOf(colorName) : 0;
+    if (idx > -1) activeProductState[activeModalProductId].viewIndex = idx;
     const images =
       prod.colorImages && prod.colorImages[colorName]
         ? prod.colorImages[colorName]
@@ -308,7 +349,7 @@ function addCardToCart(btn, title, price) {
   const prodId = card.getAttribute("data-id");
   const state = activeProductState[prodId];
   const selectedColor = state ? state.color : "Default";
-  const selectedSize = card.querySelector(".size-options .opt-btn.selected")?.innerText || "Free Size";
+  const selectedSize = card.querySelector(".size-options .opt-btn.selected")?.innerText || "M";
   addToCartDirect(title, price, selectedColor, selectedSize);
 }
 
@@ -333,13 +374,13 @@ function buyCardViaWhatsApp(btn, title, price) {
   const state = prodId ? activeProductState[prodId] : null;
   const selectedColor = state ? state.color : "As Shown";
   const selectedSize = card
-    ? card.querySelector(".size-options .opt-btn.selected")?.innerText || "Free Size"
-    : "Free Size";
+    ? card.querySelector(".size-options .opt-btn.selected")?.innerText || "M"
+    : "M";
 
   const message =
     `🛍️ *ORDER - MNZM SHOP*\n\n` +
     `• Product: *${title}*\n` +
-    `• Color/Variant: ${selectedColor}\n` +
+    `• View: ${selectedColor}\n` +
     `• Size: ${selectedSize}\n` +
     `• Price: ₹${price}\n\n` +
     `I would like to order this item.`;
@@ -467,7 +508,7 @@ function updateCartUI() {
     <div class="cart-item">
       <div class="cart-item-details">
         <strong>${item.title}</strong>
-        <br><small>Color: ${item.color} | Size: ${item.size}</small>
+        <br><small>View: ${item.color} | Size: ${item.size}</small>
         <br><span class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</span>
       </div>
       <div class="qty-controls">
@@ -537,7 +578,7 @@ function handleOrderSubmission(e) {
   const orderDetails = cart
     .map(
       (item, i) =>
-        `${i + 1}. *${item.title}*\n   - Color/Variant: ${item.color}\n   - Size: ${item.size}\n   - Qty: ${item.qty}\n   - Price: ₹${item.price * item.qty}`
+        `${i + 1}. *${item.title}*\n   - View: ${item.color}\n   - Size: ${item.size}\n   - Qty: ${item.qty}\n   - Price: ₹${item.price * item.qty}`
     )
     .join("\n\n");
   const totalPrice = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
