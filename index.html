@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -22,12 +22,13 @@
   <!-- Navigation Bar -->
   <nav class="navbar">
     <a href="index.html" class="logo-link">
-      <img src="images/logo.png" alt="MNZM CLOTHING APPAREL" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
-      <span class="logo" style="display:none;">MNZM</span>
+      <img src="images/logo.png" alt="MNZM Logo" class="brand-logo" onerror="this.style.display='none';">
+      <span class="logo">MNZM</span>
     </a>
     <ul class="nav-links">
       <li><a href="index.html" class="active-link">Festive Kurtis</a></li>
       <li><a href="bottomwear.html">Bottom Wear</a></li>
+      <li><a href="men's.html">Men's Wear</a></li>
       <li><a href="javascript:void(0)" onclick="openCancelModal()" class="cancel-link">Cancel Order</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -486,6 +487,541 @@
     <p class="footer-copy">© 2026 MNZM SHOP. All rights reserved.</p>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
+```[cite: 6]
+
+---
+
+### 2. Ready-to-Copy `bottomwear.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MNZM SHOP - Women's Bottomwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=11">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    ✨ <strong>MNZM Essentials:</strong> Curated Women's Bottomwear | Fast Delivery Across Mumbai 🚀
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Item added to cart!</div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo-link">
+      <img src="images/logo.png" alt="MNZM Logo" class="brand-logo" onerror="this.style.display='none';">
+      <span class="logo">MNZM</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Festive Kurtis</a></li>
+      <li><a href="bottomwear.html" class="active-link">Bottom Wear</a></li>
+      <li><a href="men's.html">Men's Wear</a></li>
+      <li><a href="javascript:void(0)" onclick="openCancelModal()" class="cancel-link">Cancel Order</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="javascript:void(0)" class="cart-btn" onclick="toggleCart()">Cart (<span id="cartCount">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cart Drawer Sidebar -->
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>Your Shopping Cart</h3>
+      <span class="close-btn" onclick="toggleCart()">×</span>
+    </div>
+    <div class="cart-body" id="cartItemsList">No items added yet.</div>
+    <div class="cart-footer">
+      <div class="total-price">
+        <span>Total:</span>
+        <span>₹<span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn" onclick="openCheckoutModal()">Proceed to Checkout</button>
+      <button class="clear-btn" onclick="clearCart()">Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Order Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeCheckoutModal()">×</span>
+      <form class="checkout-form" onsubmit="handleOrderSubmission(event)">
+        <h2>Customer Delivery Details</h2>
+        <div class="info-banner">
+          Orders can be cancelled or updated within <strong>2 hours</strong> of placement.
+        </div>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp Number *</label>
+          <input type="tel" id="custPhone" required placeholder="Enter 10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Delivery Address *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House/Flat No, Street Name, Area"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Pincode *</label>
+          <input type="text" id="custPincode" required placeholder="6-digit Pincode">
+        </div>
+        <div class="form-group">
+          <label>Payment Method *</label>
+          <select id="custPayment" onchange="toggleQROption(this.value)" required>
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="UPI / Online Payment">UPI / Online Payment (Prepaid)</option>
+          </select>
+        </div>
+
+        <div id="qrContainer" class="qr-box" style="display: none;">
+          <p class="qr-title">Scan & Pay via UPI</p>
+          <img src="images/qr-code.png" alt="MNZM UPI QR Code" class="qr-img" onerror="this.style.display='none';">
+          <p class="qr-note">Attach your payment screenshot in the WhatsApp chat after paying.</p>
+        </div>
+
+        <button type="submit" class="submit-order-btn">Place Order via WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cancel Order Modal -->
+  <div id="cancelModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeCancelModal()">×</span>
+      <form class="checkout-form" onsubmit="handleCancelSubmission(event)">
+        <h2>Cancel Order Request</h2>
+        <p class="modal-subtext">
+          Cancellation is available within <strong>2 hours</strong> of placing your order.
+        </p>
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cancelName" required placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label>Phone / WhatsApp Number *</label>
+          <input type="tel" id="cancelPhone" required placeholder="Enter 10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Reason for Cancellation *</label>
+          <select id="cancelReason" required>
+            <option value="Ordered by mistake">Ordered by mistake</option>
+            <option value="Changed my mind">Changed my mind</option>
+            <option value="Delivery time too long">Delivery time too long</option>
+            <option value="Want to change size/color">Want to change size/color</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Additional Details (Optional)</label>
+          <textarea id="cancelNotes" rows="2" placeholder="Any specific note..."></textarea>
+        </div>
+        <button type="submit" class="clear-btn">Submit Cancellation Request</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Size Chart Guide Modal -->
+  <div id="sizeChartModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeSizeChartModal()">×</span>
+      <h2>MNZM Size Guide</h2>
+      <p class="modal-subtext">Check measurements below before ordering.</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Waist</th>
+            <th>Length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Free Size</strong></td>
+            <td>28" – 36" (Elastic)</td>
+            <td>38" – 39"</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>30" – 34"</td>
+            <td>39"</td>
+          </tr>
+          <tr>
+            <td><strong>XXL</strong></td>
+            <td>34" – 38"</td>
+            <td>40"</td>
+          </tr>
+          <tr>
+            <td><strong>3XL</strong></td>
+            <td>38" – 42"</td>
+            <td>40"</td>
+          </tr>
+        </tbody>
+      </table>
+      <button type="button" class="buy-btn" onclick="closeSizeChartModal()">Got It</button>
+    </div>
+  </div>
+
+  <!-- Pincode Delivery Checker Modal -->
+  <div id="pincodeModal" class="modal">
+    <div class="modal-content modal-center">
+      <span class="close-modal" onclick="closePincodeModal()">×</span>
+      <h2>Check Delivery Availability</h2>
+      <p class="modal-subtext">Enter your 6-digit pincode to check dispatch & COD options.</p>
+      <div class="pincode-row">
+        <input type="text" id="checkPincodeInput" maxlength="6" placeholder="e.g. 400072">
+        <button type="button" class="buy-btn pincode-btn" onclick="verifyPincode()">Check</button>
+      </div>
+      <div id="pincodeResult" class="pincode-result"></div>
+    </div>
+  </div>
+
+  <!-- Fabric Quality Modal -->
+  <div id="fabricModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeFabricModal()">×</span>
+      <h2>Fabric & Quality Standards</h2>
+      <p class="modal-subtext">Every MNZM piece is checked for everyday wearability:</p>
+      <ul class="fabric-list">
+        <li><strong>Breathable Cottons & Blends:</strong> Soft feel suited for Mumbai weather.</li>
+        <li><strong>Flexible Stretch & Stitching:</strong> Reinforced seams for daily movement.</li>
+        <li><strong>Wash Care Friendly:</strong> Designed to hold shape and color with gentle care.</li>
+        <li><strong>Comfortable Waistband:</strong> Smooth elastic fit without harsh digging.</li>
+      </ul>
+      <button type="button" class="buy-btn" onclick="closeFabricModal()">Got It</button>
+    </div>
+  </div>
+
+  <!-- Safe Payment Modal -->
+  <div id="paymentInfoModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closePaymentInfoModal()">×</span>
+      <h2>UPI & COD Options</h2>
+      <p class="modal-subtext">Choose whichever option works best for you:</p>
+      <div class="payment-card">
+        <strong>Cash on Delivery (COD)</strong>
+        <p>Pay in cash when your parcel arrives at your doorstep.</p>
+      </div>
+      <div class="payment-card">
+        <strong>UPI / Online Payment</strong>
+        <p>Scan the QR code at checkout and share the payment screenshot on WhatsApp.</p>
+      </div>
+      <button type="button" class="buy-btn" onclick="closePaymentInfoModal()">Got It</button>
+    </div>
+  </div>
+
+  <!-- Product Details Preview Modal -->
+  <div id="productDetailModal" class="modal">
+    <div class="modal-content product-detail-modal-content">
+      <span class="close-modal" onclick="closeDetailModal()">×</span>
+      <div class="gallery-container">
+        <div class="zoom-box">
+          <img id="detailMainImg" class="main-image-display" src="" alt="Product Detail">
+        </div>
+        <div class="thumbnails-row" id="detailThumbnails"></div>
+      </div>
+      <div class="detail-info">
+        <h2 id="detailTitle">Product Name</h2>
+        <p id="detailPrice">₹0</p>
+        <p id="detailDescription">Comfortable bottomwear crafted for daily wear.</p>
+        <div class="option-group" id="detailColorGroup">
+          <label>Select Color:</label>
+          <div class="options color-options" id="detailColors"></div>
+        </div>
+        <div class="option-group">
+          <div class="options size-options" id="detailSizes"></div>
+        </div>
+        <button type="button" class="buy-btn" id="detailAddToCartBtn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <span class="hero-tag">MNZM COLLECTION</span>
+    <h1>Effortless Everyday Bottomwear</h1>
+    <p>Bonkers, Cotton Plazos, Rinkle Bottomwear, Cotton Leggings & Korean Pants.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search bonker, plazo, rinkle, leggings, korean pant..." onkeyup="filterProducts()">
+    </div>
+  </section>
+
+  <!-- Trust Badges Section -->
+  <section class="trust-badges-container">
+    <div class="trust-badges-grid">
+      <div class="clickable-badge" onclick="openPincodeChecker()">
+        <span class="badge-icon">🚚</span>
+        <h4>Fast Delivery</h4>
+        <p class="badge-link-text">Check your pincode</p>
+      </div>
+      <div class="clickable-badge" onclick="openCancelModal()">
+        <span class="badge-icon">🔁</span>
+        <h4>2-Hour Cancel</h4>
+        <p class="badge-link-text">Cancel order here</p>
+      </div>
+      <div class="clickable-badge" onclick="openFabricModal()">
+        <span class="badge-icon">🧵</span>
+        <h4>Quality Fabric</h4>
+        <p class="badge-link-text">View fabric details</p>
+      </div>
+      <div class="clickable-badge" onclick="openPaymentInfoModal()">
+        <span class="badge-icon">🔒</span>
+        <h4>Safe UPI & COD</h4>
+        <p class="badge-link-text">View payment modes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Store Section (5 BOTTOMWEAR ITEMS) -->
+  <main id="products">
+    <h2 class="section-title">Bottomwear Collection</h2>
+
+    <div class="category-buttons">
+      <button type="button" class="cat-btn active" onclick="filterCategory('all', event)">All (5)</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('joggers', event)">Bonker</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('plazo', event)">Plazos</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('leggings', event)">Cotton Leggings</button>
+      <button type="button" class="cat-btn" onclick="filterCategory('pants', event)">Korean Pant</button>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <div class="card" data-category="joggers" data-id="bonker">
+        <div class="card-img-wrapper" onclick="openProductDetail('bonker')">
+          <img id="card-img-bonker" loading="lazy" src="images/bonker1.png" alt="Bonker" onerror="this.onerror=null; this.style.background='#f1f5f9';">
+          <span class="view-details-badge">View Angles & Details</span>
+        </div>
+        <div class="card-body">
+          <h3 onclick="openProductDetail('bonker')">Bonker</h3>
+          <p class="price">₹349</p>
+          <div class="option-group">
+            <label>Product Views:</label>
+            <div class="options view-options">
+              <button type="button" class="opt-btn selected" onclick="changeProductView('bonker', 0, this)">Front</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('bonker', 1, this)">Back</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('bonker', 2, this)">Waist</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('bonker', 3, this)">Fabric</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Select Color:</label>
+            <div class="options color-options" id="colors-bonker"></div>
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">3XL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Bonker', 349)">Add to Cart</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Bonker', 349)">Order on WhatsApp</button>
+          <button type="button" class="detail-btn" onclick="openProductDetail('bonker')">View Details</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="plazo" data-id="cotton-plazo">
+        <div class="card-img-wrapper" onclick="openProductDetail('cotton-plazo')">
+          <img id="card-img-cotton-plazo" loading="lazy" src="images/cotton-plain1.png" alt="Cotton Plazo" onerror="this.onerror=null; this.style.background='#f1f5f9';">
+          <span class="view-details-badge">View Angles & Details</span>
+        </div>
+        <div class="card-body">
+          <h3 onclick="openProductDetail('cotton-plazo')">Cotton Plazo</h3>
+          <p class="price">₹199</p>
+          <div class="shipping-note">Free delivery on 2+ pcs</div>
+          <div class="option-group">
+            <label>Product Views:</label>
+            <div class="options view-options">
+              <button type="button" class="opt-btn selected" onclick="changeProductView('cotton-plazo', 0, this)">Front</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-plazo', 1, this)">Back</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-plazo', 2, this)">Waist</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-plazo', 3, this)">Fabric</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Select Color:</label>
+            <div class="options color-options" id="colors-cotton-plazo"></div>
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">Free Size</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Cotton Plazo', 199)">Add to Cart</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Cotton Plazo', 199)">Order on WhatsApp</button>
+          <button type="button" class="detail-btn" onclick="openProductDetail('cotton-plazo')">View Details</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="plazo" data-id="chikankari-plazo">
+        <div class="card-img-wrapper" onclick="openProductDetail('chikankari-plazo')">
+          <img id="card-img-chikankari-plazo" loading="lazy" src="images/rinkle1.png" alt="Rinkle Bottomwear" onerror="this.onerror=null; this.style.background='#f1f5f9';">
+          <span class="view-details-badge">View Angles & Details</span>
+        </div>
+        <div class="card-body">
+          <h3 onclick="openProductDetail('chikankari-plazo')">Rinkle Bottomwear</h3>
+          <p class="price">₹299</p>
+          <div class="shipping-note">Textured finish for daily & festive wear</div>
+          <div class="option-group">
+            <label>Product Views:</label>
+            <div class="options view-options">
+              <button type="button" class="opt-btn selected" onclick="changeProductView('chikankari-plazo', 0, this)">Front</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('chikankari-plazo', 1, this)">Back</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('chikankari-plazo', 2, this)">Waist</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('chikankari-plazo', 3, this)">Fabric</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Select Color:</label>
+            <div class="options color-options" id="colors-chikankari-plazo"></div>
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">Free Size</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Rinkle Bottomwear', 299)">Add to Cart</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Rinkle Bottomwear', 299)">Order on WhatsApp</button>
+          <button type="button" class="detail-btn" onclick="openProductDetail('chikankari-plazo')">View Details</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="leggings" data-id="cotton-leggings">
+        <div class="card-img-wrapper" onclick="openProductDetail('cotton-leggings')">
+          <img id="card-img-cotton-leggings" loading="lazy" src="images/leggings1.png" alt="Cotton Leggings" onerror="this.onerror=null; this.style.background='#f1f5f9';">
+          <span class="view-details-badge">View Angles & Details</span>
+        </div>
+        <div class="card-body">
+          <h3 onclick="openProductDetail('cotton-leggings')">Cotton Leggings</h3>
+          <p class="price">₹299</p>
+          <div class="option-group">
+            <label>Product Views:</label>
+            <div class="options view-options">
+              <button type="button" class="opt-btn selected" onclick="changeProductView('cotton-leggings', 0, this)">Front</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-leggings', 1, this)">Back</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-leggings', 2, this)">Waist</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('cotton-leggings', 3, this)">Fabric</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Select Color:</label>
+            <div class="options color-options" id="colors-cotton-leggings"></div>
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">3XL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Cotton Leggings', 299)">Add to Cart</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Cotton Leggings', 299)">Order on WhatsApp</button>
+          <button type="button" class="detail-btn" onclick="openProductDetail('cotton-leggings')">View Details</button>
+        </div>
+      </div>
+
+      <div class="card" data-category="pants" data-id="korean-pant">
+        <div class="card-img-wrapper" onclick="openProductDetail('korean-pant')">
+          <img id="card-img-korean-pant" loading="lazy" src="images/korean1.png" alt="Korean Pant" onerror="this.onerror=null; this.style.background='#f1f5f9';">
+          <span class="view-details-badge">View Angles & Details</span>
+        </div>
+        <div class="card-body">
+          <h3 onclick="openProductDetail('korean-pant')">Korean Pant</h3>
+          <p class="price">₹299</p>
+          <div class="option-group">
+            <label>Product Views:</label>
+            <div class="options view-options">
+              <button type="button" class="opt-btn selected" onclick="changeProductView('korean-pant', 0, this)">Front</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('korean-pant', 1, this)">Back</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('korean-pant', 2, this)">Waist</button>
+              <button type="button" class="opt-btn" onclick="changeProductView('korean-pant', 3, this)">Fabric</button>
+            </div>
+          </div>
+          <div class="option-group">
+            <label>Select Color:</label>
+            <div class="options color-options" id="colors-korean-pant"></div>
+          </div>
+          <div class="option-group">
+            <label>Select Size:</label>
+            <div class="options size-options">
+              <button type="button" class="opt-btn selected" onclick="selectCardOption(this)">XL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">XXL</button>
+              <button type="button" class="opt-btn" onclick="selectCardOption(this)">3XL</button>
+            </div>
+          </div>
+          <button type="button" class="buy-btn" onclick="addCardToCart(this, 'Korean Pant', 299)">Add to Cart</button>
+          <button type="button" class="whatsapp-buy-btn" onclick="buyCardViaWhatsApp(this, 'Korean Pant', 299)">Order on WhatsApp</button>
+          <button type="button" class="detail-btn" onclick="openProductDetail('korean-pant')">View Details</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>1. What fabrics are used in MNZM bottomwear?</span>
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        Our bottomwear is made with breathable cotton, rinkle blends, and stretchable daily-wear fabrics built for comfort.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>2. How fast is delivery?</span>
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        We dispatch quickly across Mumbai (typically 1–2 business days depending on location) and share tracking/updates on WhatsApp.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>3. Do you offer Cash on Delivery (COD)?</span>
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        Yes, both Cash on Delivery (COD) and UPI payments are supported.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question" onclick="toggleFaq(this)">
+        <span>4. How do I cancel an order?</span>
+        <span>+</span>
+      </div>
+      <div class="faq-answer">
+        Click "Cancel Order" in the top menu within 2 hours of placing your order to send a cancellation request on WhatsApp.
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <h3>MNZM SHOP</h3>
+    <p>Mumbai • WhatsApp: +91 8097527096</p>
+    <p class="footer-copy">© 2026 MNZM SHOP. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js?v=11"></script>
+</body>
+</html>
+```[cite: 5]
+
+### Logo File Name Summary
+* Save your logo at: `images/logo.png` (exact lowercase)[cite: 4, 5, 6, 9].
