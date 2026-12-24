@@ -1,4 +1,9 @@
 const OWNER_WHATSAPP = "918097527096";
+
+// Tera Website_Stock tab ka CSV link (yahan change karna ho toh yahin badal)
+const SHEET_CSV_URL =
+  "https://docs.google.com/spreadsheets/d/e/2PACX-1vRR39m-qR97KyV2oDfbexc8xdrYGi74HzvPV4xZryNUym8S-9etkez-_Ruw5TrC0NlybcIv4WZUdPwG/pub?gid=1373934094&single=true&output=csv";
+
 let cart = JSON.parse(localStorage.getItem("mnzmCart")) || [];
 let activeModalProductId = null;
 let activeProductState = {};
@@ -15,8 +20,11 @@ const PLACEHOLDER_IMG =
 
 const productDetailsDatabase = {
   "bootcut-pant": {
+    sku: "MNZM-B01",
     title: "Bootcut Pant",
     price: 1499,
+    stock: 5,
+    status: "live",
     description: "Bootcut denim pants with clean fit, pocket detailing, and multi-wash options.",
     defaultImages: [
       "images/bootcut1.jpg",
@@ -38,8 +46,11 @@ const productDetailsDatabase = {
     sizes: ["28", "30", "32"]
   },
   "polo-shirt": {
+    sku: "MNZM-P01",
     title: "Polo Shirt",
     price: 749,
+    stock: 5,
+    status: "live",
     description: "Structured men's polo shirt with clean collar, neat stitching, and multi-shade collection.",
     defaultImages: [
       "images/polo1.jpg",
@@ -55,8 +66,11 @@ const productDetailsDatabase = {
     sizes: ["M", "L", "XL"]
   },
   "linen-shirt": {
+    sku: "MNZM-L01",
     title: "Linen Shirt",
     price: 749,
+    stock: 5,
+    status: "live",
     description: "Breathable men's linen shirt with crisp drape, smart collar, and all-day comfort.",
     defaultImages: [
       "images/linen1.jpg",
@@ -72,8 +86,11 @@ const productDetailsDatabase = {
     sizes: ["M", "L", "XL"]
   },
   "vooker-tee": {
+    sku: "MNZM-V01",
     title: "Down Shoulder Tee (Vooker)",
     price: 599,
+    stock: 5,
+    status: "live",
     description: "Relaxed drop-shoulder men's t-shirt with Vooker graphic styling and front, back & side angles.",
     defaultImages: [
       "images/vooker1.jpg",
@@ -89,8 +106,11 @@ const productDetailsDatabase = {
     sizes: ["M", "L", "XL"]
   },
   "scarface-tee": {
+    sku: "MNZM-S01",
     title: "Down Shoulder Tee (Scarface)",
     price: 599,
+    stock: 5,
+    status: "live",
     description: "Relaxed drop-shoulder men's t-shirt with Scarface graphic print and front, back & side angles.",
     defaultImages: [
       "images/scarface1.jpg",
@@ -106,8 +126,11 @@ const productDetailsDatabase = {
     sizes: ["M", "L", "XL"]
   },
   "french-tee": {
+    sku: "MNZM-F01",
     title: "Down Shoulder Tee (French)",
     price: 599,
+    stock: 5,
+    status: "live",
     description: "Clean white drop-shoulder men's t-shirt with minimal French graphic print and front, back & side angles.",
     defaultImages: [
       "images/french1.jpg",
@@ -123,8 +146,11 @@ const productDetailsDatabase = {
     sizes: ["M", "L", "XL"]
   },
   "spidey-tee": {
+    sku: "MNZM-SP01",
     title: "Down Shoulder Tee (Spidey Print)",
     price: 649,
+    stock: 5,
+    status: "live",
     description: "Bold drop-shoulder men's t-shirt with Spidey graphic print and front, back & side angles.",
     defaultImages: [
       "images/spidey1.jpg",
@@ -141,7 +167,146 @@ const productDetailsDatabase = {
   }
 };
 
-window.addEventListener("DOMContentLoaded", () => {
+function parseCSVLine(line) {
+  const result = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        current += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+function parseCSV(csvText) {
+  const lines = csvText
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  if (lines.length < 2) return [];
+  const headers = parseCSVLine(lines[0]).map((h) => h.toLowerCase());
+
+  return lines.slice(1).map((line) => {
+    const values = parseCSVLine(line);
+    const row = {};
+    headers.forEach((h, idx) => {
+      row[h] = values[idx] || "";
+    });
+    return row;
+  });
+}
+
+function findProductIdBySKU(sku) {
+  const cleanSku = (sku || "").trim().toLowerCase();
+  if (!cleanSku) return null;
+  return Object.keys(productDetailsDatabase).find(
+    (id) => (productDetailsDatabase[id].sku || "").toLowerCase() === cleanSku
+  );
+}
+
+function applySheetInventoryToCards() {
+  Object.keys(productDetailsDatabase).forEach((id) => {
+    const prod = productDetailsDatabase[id];
+    const card = document.querySelector(`.card[data-id="${id}"]`);
+    const isOutOfStock =
+      Number(prod.stock) <= 0 ||
+      ["sold", "out", "out of stock", "draft", "inactive"].includes(
+        (prod.status || "").toLowerCase()
+      );
+
+    if (card) {
+      const priceEl = card.querySelector(".price");
+      if (priceEl) priceEl.innerText = `₹${prod.price}`;
+
+      let badge = card.querySelector(".stock-badge");
+      if (isOutOfStock) {
+        if (!badge) {
+          badge = document.createElement("span");
+          badge.className = "stock-badge";
+          badge.style.cssText =
+            "display:inline-block;margin-left:8px;padding:2px 8px;font-size:12px;border-radius:6px;background:#fee2e2;color:#b91c1c;font-weight:600;";
+          if (priceEl && priceEl.parentElement) priceEl.parentElement.appendChild(badge);
+        }
+        badge.innerText = "Out of Stock";
+      } else if (badge) {
+        badge.remove();
+      }
+
+      card.querySelectorAll("button").forEach((btn) => {
+        const txt = (btn.innerText || "").toLowerCase();
+        if (txt.includes("cart") || txt.includes("whatsapp") || txt.includes("buy")) {
+          btn.disabled = isOutOfStock;
+          btn.style.opacity = isOutOfStock ? "0.5" : "1";
+          btn.style.cursor = isOutOfStock ? "not-allowed" : "pointer";
+        }
+      });
+    }
+  });
+}
+
+async function syncInventoryFromSheet() {
+  if (!SHEET_CSV_URL || SHEET_CSV_URL.includes("PASTE_YOUR_CSV_LINK")) return;
+
+  try {
+    const res = await fetch(`${SHEET_CSV_URL}&_t=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+
+    const csvText = await res.text();
+    const rows = parseCSV(csvText);
+
+    rows.forEach((row) => {
+      const sku = row["sku/id"] || row["sku"] || row["id"] || "";
+      const prodId = findProductIdBySKU(sku);
+      if (!prodId) return;
+
+      const prod = productDetailsDatabase[prodId];
+      const rawPrice = (row["sell price (₹)"] || row["sell price"] || row["price"] || "").replace(/[^\d.]/g, "");
+      const parsedPrice = Number(rawPrice);
+      if (!Number.isNaN(parsedPrice) && parsedPrice > 0) {
+        prod.price = parsedPrice;
+      }
+
+      const rawStock = (row["stock"] || "").replace(/[^\d-]/g, "");
+      if (rawStock !== "") {
+        prod.stock = Number(rawStock);
+      }
+
+      if (row["status"]) {
+        prod.status = row["status"].trim().toLowerCase();
+      }
+
+      if (row["sizes"]) {
+        const parsedSizes = row["sizes"]
+          .split(/[\/|]/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        if (parsedSizes.length > 0) prod.sizes = parsedSizes;
+      }
+    });
+
+    applySheetInventoryToCards();
+  } catch (err) {
+    console.warn("Sheet sync skipped, using fallback prices:", err);
+  }
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
   Object.keys(productDetailsDatabase).forEach((id) => {
     const prod = productDetailsDatabase[id];
     activeProductState[id] = {
@@ -152,7 +317,9 @@ window.addEventListener("DOMContentLoaded", () => {
   });
 
   renderCardColors();
+  applySheetInventoryToCards();
   updateCartUI();
+  await syncInventoryFromSheet();
 });
 
 function updateProductDisplay(productId) {
@@ -270,7 +437,15 @@ function openProductDetail(productId) {
 
   const addBtn = document.getElementById("detailAddToCartBtn");
   if (addBtn) {
+    const isOutOfStock =
+      Number(prod.stock) <= 0 ||
+      ["sold", "out", "out of stock", "draft", "inactive"].includes(
+        (prod.status || "").toLowerCase()
+      );
+    addBtn.disabled = isOutOfStock;
+    addBtn.innerText = isOutOfStock ? "Out of Stock" : "Add to Cart";
     addBtn.onclick = function () {
+      if (isOutOfStock) return;
       const selectedColor = prod.colors && prod.colors.length > 0 ? state.color : "Default";
       const selectedSize =
         sizeContainer?.querySelector(".opt-btn.selected")?.innerText || prod.sizes[0];
@@ -347,10 +522,12 @@ function selectCardOption(btn) {
 function addCardToCart(btn, title, price) {
   const card = btn.closest(".card");
   const prodId = card.getAttribute("data-id");
+  const prod = productDetailsDatabase[prodId];
+  const livePrice = prod ? prod.price : price;
   const state = activeProductState[prodId];
   const selectedColor = state ? state.color : "Default";
   const selectedSize = card.querySelector(".size-options .opt-btn.selected")?.innerText || "M";
-  addToCartDirect(title, price, selectedColor, selectedSize);
+  addToCartDirect(title, livePrice, selectedColor, selectedSize);
 }
 
 function addToCartDirect(title, price, color, size) {
@@ -371,6 +548,8 @@ function addToCartDirect(title, price, color, size) {
 function buyCardViaWhatsApp(btn, title, price) {
   const card = btn.closest(".card");
   const prodId = card ? card.getAttribute("data-id") : null;
+  const prod = prodId ? productDetailsDatabase[prodId] : null;
+  const livePrice = prod ? prod.price : price;
   const state = prodId ? activeProductState[prodId] : null;
   const selectedColor = state ? state.color : "As Shown";
   const selectedSize = card
@@ -382,7 +561,7 @@ function buyCardViaWhatsApp(btn, title, price) {
     `• Product: *${title}*\n` +
     `• View: ${selectedColor}\n` +
     `• Size: ${selectedSize}\n` +
-    `• Price: ₹${price}\n\n` +
+    `• Price: ₹${livePrice}\n\n` +
     `I would like to order this item.`;
 
   window.open(`https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(message)}`, "_blank");
